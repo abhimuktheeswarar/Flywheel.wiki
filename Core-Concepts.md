@@ -1,9 +1,10 @@
+### State
 The state holds the data of our app. For example, the state of a counter app might look like this:
 
 ```Kotlin
 data class CounterState(val counter: Int = 0) : State
 ```
-
+### Action
 To change something in the state, you need to dispatch an `Action`. Here are a few example actions:
 
 ```Kotlin
@@ -15,7 +16,7 @@ sealed interface CounterAction : Action {
 }
 ```
 Actions are the inputs to the Flywheel. The state can be changed only by an action. To tie state and actions together, we write a function called a `reducer`. It’s just a pure function that takes action and state as arguments and returns the next state of the app.
-
+### Reducer
 ```Kotlin
 val reducer = reducerForAction<CounterAction, CounterState> { action, state ->
     with(state) {
@@ -28,15 +29,15 @@ val reducer = reducerForAction<CounterAction, CounterState> { action, state ->
     }
 }
 ```
-This is the basic idea of Flywheel.
-
+**This is the basic idea of Flywheel.**
+### StateReserve
 To tie all this together, we have `StateReserve`. A StateReserve holds the state and the reducer function. It receives the actions and updates the state using the reducer.
 
 ```Kotlin
 val stateReserve = StateReserve(initialState = CounterState(), reduce = reducer, middlewares = emptyList())
 ```
-
-To handle async tasks, we have SideEffects. `SideEffect` listens to actions from StateReserve. Through `SideEffect`, we can listen for particular actions and do something like fetching data from the network and in turn, can dispatch another action to the StateReserve to update the state.
+### SideEffect
+**To handle async tasks**, we have SideEffects. `SideEffect` listens to actions from StateReserve. Through `SideEffect`, we can listen for particular actions and do something like fetching data from the network and in turn, can dispatch another action to the StateReserve to update the state.
 
 ```Kotlin
 class GetItemsSideEffect(private val repository: Repository, stateReserve: StateReserve<*>) : BaseSideEffect(stateReserve) {
@@ -59,8 +60,8 @@ class GetItemsSideEffect(private val repository: Repository, stateReserve: State
     }
 }
 ```
-
-What if you need to intercept the action before reaching the reducer or modify the action before reaching the state or just prevent the action from reaching the reducer. For this, we have `Middleware`. For example, we don't want a `ShowToastAction` to reach the reducer unnecessarily. To achieve that, we can have a middleware that swallows the `ShowToastAction`
+### Middleware
+What if you need to intercept the action before reaching the reducer or modify the action before reaching the state or just prevent the action from reaching the reducer. For this, we have `Middleware`. For example, we don't want a `ShowToastAction` to reach the reducer unnecessarily. To achieve that, we can have a middleware that swallows the `ShowToastAction`. The concept of Middleware in Flywheel differs from Redux. In Redux, async tasks are taken care of by Middlewares. But in Flywheel, we have `SideEffect` to take care of async tasks. Using Middleware(s) is optional in Flywheel.
 ```Kotlin
 val skipMiddleware: Middleware<State> = { _, _ ->
     { next ->
@@ -76,7 +77,6 @@ val skipMiddleware: Middleware<State> = { _, _ ->
     }
 }
 ```
-The concept of Middleware in Flywheel differs from Redux. In Redux, async tasks are taken care of by Middlewares. But in Flywheel, we have `SideEffect` to take care of async tasks. Using Middleware(s) is optional in Flywheel.
 
 
 
