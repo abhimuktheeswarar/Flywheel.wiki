@@ -76,7 +76,7 @@ val skipMiddleware: Middleware<State> = { _, _ ->
 }
 ```
 ### Listen to state changes
-You can listen to state changes in your View layer.
+You can listen to state changes in your View layer. The state is exposed as `Flow<State>`.
 ```Kotlin
 class CounterScreen : AppCompatActivity() {
 
@@ -94,6 +94,8 @@ class CounterScreen : AppCompatActivity() {
     }
 }
 ```
+### Accessing State
+If you just want to retrieve the value of state once, you can use `stateReserve.state()` function. If you want to retrieve the state once guaranteeing that all the existing or previous actions in the queue are processed by the reducer, you can use the `stateReserve.awaitState()` suspend function.
 ### Threading
 Since Flywheel is based on coroutines, we don't have to directly interact with threads. By default, StateReserve's reducer and the associated SideEffects runs on `Dispatchers.Default` coroutine context (i.e: everything runs in the background thread(coroutine). So no need to worry about blocking the main thread.
 
