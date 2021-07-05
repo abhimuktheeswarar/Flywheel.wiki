@@ -74,6 +74,26 @@ val skipMiddleware: Middleware<State> = { _, _ ->
     }
 }
 ```
+### Listen to state changes
+You can listen to state changes in your View layer.
+```Kotlin
+class CounterScreen : AppCompatActivity() {
 
+    private val viewModel by viewModels<CounterViewModel>()
+
+    override fun onStart() {
+        super.onStart()
+        lifecycleScope.launchWhenCreated {
+            viewModel.states.collect(::setupViews)
+        }
+    }
+
+    private fun setupViews(state: CounterState) {
+        textView.text = state.counter
+    }
+}
+```
+### Threading
+By default, StateReserve's reducer and the associated SideEffects runs on `Dispatchers.Default` coroutine context (i.e: everything runs in the background thread(coroutine). So no need to worry about blocking the main thread.
 
 
