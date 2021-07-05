@@ -60,4 +60,23 @@ class GetItemsSideEffect(private val repository: Repository, stateReserve: State
 }
 ```
 
+What if you need to intercept the action before reaching the reducer or modify the action before reaching the state or just prevent the action from reaching the reducer. For this, we have `Middleware`. For example, we don't want a `ShowToastAction` to reach the reducer unnecessarily. To achieve that, we can have a middleware that swallows the `ShowToastAction`
+```Kotlin
+val skipMiddleware: Middleware<State> = { _, _ ->
+    { next ->
+
+        { action ->
+            if (action is ShowToastAction) {
+                //Don't do anything
+            } else {
+                //Pass on the action to reducer
+                next(action)
+            }
+        }
+    }
+}
+```
+The concept of Middleware in Flywheel differs from Redux. In Redux, async tasks are taken care of by Middlewares. But in Flywheel, we have `SideEffect` to take care of async tasks. Using Middleware(s) is optional in Flywheel.
+
+
 
