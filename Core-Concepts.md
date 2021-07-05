@@ -14,8 +14,9 @@ sealed interface CounterAction : Action {
     object DecrementAction : CounterAction
 }
 ```
-Actions are the inputs to the Flywheel. The state can be changed only by an action. To tie state and actions together, we write a function called a `reducer`. It’s just a pure function that takes action and state as arguments and returns the next state of the app.
+Actions are the inputs to the Flywheel. The state can be changed only by an action. To tie state and actions together, we write a function called a `reducer`.
 ### Reducer
+A Reducer just a pure function that takes action and state as arguments and returns the next state of the app.
 ```Kotlin
 val reducer = reducerForAction<CounterAction, CounterState> { action, state ->
     with(state) {
