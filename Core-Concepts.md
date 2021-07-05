@@ -94,6 +94,6 @@ class CounterScreen : AppCompatActivity() {
 }
 ```
 ### Threading
-Since Flywheel is based on coroutines, there is no concept of threading. By default, StateReserve's reducer and the associated SideEffects runs on `Dispatchers.Default` coroutine context (i.e: everything runs in the background thread(coroutine). So no need to worry about blocking the main thread.
+Since Flywheel is based on coroutines, we don't have to directly interact with threads. By default, StateReserve's reducer and the associated SideEffects runs on `Dispatchers.Default` coroutine context (i.e: everything runs in the background thread(coroutine). So no need to worry about blocking the main thread.
 
 
