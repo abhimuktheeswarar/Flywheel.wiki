@@ -11,7 +11,6 @@ To change something in the state, you need to dispatch an `Action`. Here are a f
 sealed interface CounterAction : Action {
 
     object IncrementAction : CounterAction
-
     object DecrementAction : CounterAction
 }
 ```
@@ -23,8 +22,6 @@ val reducer = reducerForAction<CounterAction, CounterState> { action, state ->
         when (action) {
             is CounterAction.IncrementAction -> copy(counter = counter + 1)
             is CounterAction.DecrementAction -> copy(counter = counter - 1)
-            is CounterAction.ResetAction -> copy(counter = 0)
-            is CounterAction.ForceUpdateAction -> copy(counter = action.count)
         }
     }
 }
