@@ -33,7 +33,7 @@ This is the basic idea of Flywheel.
 To tie all this together, we have `StateReserve`. A StateReserve holds the state and the reducer function. It receives the actions and updates the state using the reducer.
 
 ```Kotlin
-val stateReserve = StateReserve(initialState = CounterState(), reduce = reducer)
+val stateReserve = StateReserve(initialState = CounterState(), reduce = reducer, middlewares = emptyList())
 ```
 
 To handle async tasks, we have SideEffects. `SideEffect` listens to actions from StateReserve. Through `SideEffect`, we can listen for particular actions and do something like fetching data from the network and in turn, can dispatch another action to the StateReserve to update the state.
