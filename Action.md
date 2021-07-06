@@ -24,7 +24,7 @@ For example:
 typealias Dispatch = (Action) -> Unit
 ```
 Dispatch is just a simple function that accepts an `Action` to _dispatch_ it to a `StateReserve`.
-### Types of Action
+### Predefined Actions
 Flywheel comes with a few predefined actions:
 - `EventAction`: For one-off events like showing a toast.
 - `NavigateAction` : To handle navigation-related flows.
