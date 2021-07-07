@@ -70,6 +70,6 @@ The other difference between the two is that:
   - Example: IO related tasks, where you might want to check if that data already exists in the current state before doing any API calls.
 
 ### What if you want to do wait till all the Actions are passed through a reducer to get the updated State?
-This way, you are guaranteed to get the updated `State`. For this, you can use the `awaitState()` suspend function. This will provide you with the `State` which is updated by all the previous actions. This is useful when your task relies on a particular `State`. For example: If you are using `BaseSideEffectHot` and want to compare the current `State` vs the `State` after the action has passed through a reducer, the `awaitState()` suspend function helps you do that.
+For this, you can use the `awaitState()` suspend function. This will provide you with the `State` which is guaranteed to be updated by all the previous actions passed through a reducer. This is useful when your task relies on a particular `State`. For example: If you are using `BaseSideEffectHot` and want to compare the current `State` vs the `State` after the action has passed through a reducer, the `awaitState()` suspend function helps you do that.
 
 
