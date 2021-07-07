@@ -32,7 +32,7 @@ You don't have to implement the `SideEffect` interface directly. Instead, we rec
 3. `BaseSideEffectHotCold`
 
 Basically, the above `SideEffect` classes provide some helper functions to ease your implementation.
-This is how a `BaseSideEffect` is inside:
+This is how a `BaseSideEffect` looks inside:
 ```Kotlin
 abstract class BaseSideEffect(
     private val stateReserve: StateReserve<*>,
@@ -55,4 +55,19 @@ abstract class BaseSideEffect(
     suspend fun <S : State> awaitState(): S = stateReserve.awaitState() as S
 }
 ```
+### Hot vs Cold SideEffect
+`StateReserve` exposes two types of `Action` flows. `hotActions` and `coldActions`.
+- `hotActions` are emitted as soon as an `Action` reaches the `dispatch` function and yet to pass through a reducer.
+- `coldActions` are emitted after an `Action` has passed through a reducer.
+
+The other difference between the two is that:
+- If you are listening to `hotActions` and want to access the current state using the `state()` function, you will get the `State` that was not yet updated by the `Action` you are listening to. This is useful when you are listening for Navigation-related actions where we don't want to wait till the `Action` is passed through a reducer.
+- If you want to react to an `Action` after they passed through a reducer, you can listen to `coldActions`. When you access the `state()` function, you will get the `State` that was updated because of this `Action`.
+### How to choose between the Hot & Cold?
+- If you want to react to an `Action` immediately and not based upon a particular `State`, you can use `BaseSideEffectHot`.
+  - Example: Navigation-related use cases.
+- For things, that rely on a particular `State` and okay to wait till the `Action` passed through a reducer, you can use `BaseSideEffectCold`.
+  - Example: IO related tasks, where you might want to check if that data already exists in the current state before doing any API calls.
+
+
 
