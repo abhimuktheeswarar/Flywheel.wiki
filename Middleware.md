@@ -7,5 +7,21 @@ The key feature of middleware is that it is composable. Multiple middlewares can
 
 Unlike `Redux`, where the impure stuff like logging, IO tasks and any async tasks happen with the help of `Middleware` based concept `redux-thunk`, In Flywheel, those tasks are taken care of by `SideEffect`. So,  `Middleware` in Flywheel is optional.
 ### Use of Middleware(s)
+- If you want to swallow an `Action` i.e prevent an action from reaching reducer or even the `StateReserve`'s actual `dispatch` function. If it is swallowed. Please note, `hotActions` will still receive the `Action`.
+- If you want to change the `Action`, For example:
+  ```Kotlin
+  data class UpdateItemAction(val id: Int, val time: Long? = null): Action
+  ```
+  If you want to set the time in `UpdateItemAction` based on the available `State` in `StateReserve`. You can do:
+  ```Kotlin
+  next(action.copy(time = getState().time))
+  ```
+  But, if you rely on outside sources like IO or async task to get the time, we recommended using a `SideEffect`. Since any additional 
+  operation done on middleware will increase the time it takes for the `Action` to reach the reducer as the `Middeware` is not bound to 
+  `Dispatchers.Default` context.
+Anything, other than the above-mentioned use cases, you will be better off with a  `SideEffect`.
+
+  
+
 
 
