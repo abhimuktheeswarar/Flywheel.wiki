@@ -8,7 +8,7 @@ The key feature of middleware is that it is composable. Multiple middlewares can
 Unlike `Redux`, where the impure stuff like logging, IO tasks and any async tasks happen with the help of `Middleware` based concept `redux-thunk`, In Flywheel, those tasks are taken care of by `SideEffect`. So,  `Middleware` in Flywheel is optional.
 
 There are three functions available in a `Middleware`:
-- `next(action: Action)`: Calling `next` will pass on the `Action` to the next `Middleware`. Calling `next` will pass on the `Action` to the next `Middleware`.
+- `next(action: Action)`: Calling `next` will pass on the `Action` to the next `Middleware`.
 - `dispatch(action: Action)`: Calling `dispatch` will again start the loop from the beginning. i.e, if there are 5 middlewares and if the 3rd middleware calls `dispatch`, again the `Action` will pass through all the middlewares from the beginning.
 - `getState()`: Provides access to current `State` of the `StateReserve`. In middleware, `awaitState()` suspend function is not provided, which is available in `SideEffect`. (`awaitState()` guarantees to provide a `State` that is updated by all the Actions in the queue.)
 
@@ -59,7 +59,7 @@ class CounterMiddleware(
 }
 ```
 ### Use of Middleware(s)
-- If you want to swallow an `Action` i.e prevent an action from reaching reducer or even the `StateReserve`'s actual `dispatch` function. If it is swallowed. Please note, `hotActions` will still receive the `Action`.
+- If you want to swallow an `Action` i.e prevent an action from reaching reducer or even the `StateReserve`'s actual `dispatch` function. Even if it is swallowed, `hotActions` will still receive the `Action` to broadcast to `BaseHotSideEffect`.
 - If you want to change the `Action`, For example:
   ```Kotlin
   data class UpdateItemAction(val id: Int, val time: Long? = null): Action
@@ -72,7 +72,7 @@ But, if you rely on outside sources like IO or async task to get the time, we re
  operation done on middleware will increase the time it takes for the `Action` to reach the reducer.
 Anything, other than the above-mentioned use cases, you will be better off with a `SideEffect`. 
 
-`Middleware` is not bound to `Dispatchers.Default` coroutine context. So, if a `Action` is dispatched from UI layer, the `Middleware` run on `Dispatchers.Main` coroutine context or if the `Action` is dispatched from a `SideEffect`, the `Middleware` will run on `Dispatchers.Default`. Basically, it runs in the context of caller.
+`Middleware` is not bound to `Dispatchers.Default` coroutine context. So, if a `Action` is dispatched from UI layer, the `Middleware` runs on `Dispatchers.Main` coroutine context or if the `Action` is dispatched from a `SideEffect`, the `Middleware` runs on `Dispatchers.Default`. Basically, it runs in the context of caller.
 
   
 
