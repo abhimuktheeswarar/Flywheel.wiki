@@ -68,10 +68,11 @@ class CounterMiddleware(
   ```Kotlin
   next(action.copy(time = getState().time))
   ```
-  But, if you rely on outside sources like IO or async task to get the time, we recommended using a `SideEffect`. Since any additional 
-  operation done on middleware will increase the time it takes for the `Action` to reach the reducer as the `Middeware` is not bound to 
-  `Dispatchers.Default` context.
-Anything, other than the above-mentioned use cases, you will be better off with a  `SideEffect`.
+But, if you rely on outside sources like IO or async task to get the time, we recommended using a `SideEffect`. Since any additional 
+ operation done on middleware will increase the time it takes for the `Action` to reach the reducer.
+Anything, other than the above-mentioned use cases, you will be better off with a `SideEffect`. 
+
+`Middleware` is not bound to `Dispatchers.Default` coroutine context. So, if a `Action` is dispatched from UI layer, the `Middleware` run on `Dispatchers.Main` coroutine context or if the `Action` is dispatched from a `SideEffect`, the `Middleware` will run on `Dispatchers.Default`. Basically, it runs in the context of caller.
 
   
 
