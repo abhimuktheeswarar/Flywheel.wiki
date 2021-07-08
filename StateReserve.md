@@ -8,9 +8,15 @@ class StateReserve<S : State>(
 ) {..}
 ```
 
-- The `StateReserve` provides the `State` changes as a `Flow<State>`.
+Internally, the `StateReserve` contains a `StateMachine` which holds the current `State`. This `StateMachine` is based on the [actor model](https://en.wikipedia.org/wiki/Actor_model) which in turn is based on the concept of 
 
-It has three functions:
+**"Do not communicate by sharing memory; instead, share memory by communicating."** 
+
+The `StateReserve` uses `Channel` to communicate with the `StateMachine`.  By doing so, the `State` is confined to a particular `thread`, which satisfies the 1<sup>st</sup> rule **"Mutable state == 1 thread﻿"** and 2<sup>nd</sup> rule **"Immutable state == many threads"** in Kotlin Native Concurrency.
+
+The `StateReserve` provides the `State` changes as a `Flow<State>`.
+
+It has four functions:
 - `dispatch(action: Action)` function, through which we send `Action`.
 - `getState()` function provides access to `State`.
 - `awaitState()` suspend function provides the `State` after processing all the pending Actions through a `reducer`.
@@ -37,3 +43,6 @@ class StateReserveConfig(
 - `checkMutableState`: Checks if the `State` is mutated.
 
 Please note: `assertStateValues` and `checkMutableState` doesn't any check in non-JVM platforms.
+
+Unlike `Redux`, where the entire app has one store, the `StateReserve` can be scoped to the entire application, to a screen, to a particular feature or even we can define one app-level `StateReserve` and a `StateReserve` for each screen.
+In `Android` and `Apple` platforms, we recommended having a `StateReserve` for each screen. Optionally, you can also have an app-level `StateReserve` for uses cases like managing a user's authentication state, configurations, etc. There is no restriction on how to scope the `StateReserve`. Make sure to call `terminate()` when the `StateReserve` is not required anymore.
