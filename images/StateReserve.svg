@@ -1,20 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 1600 1200" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<svg width="100%" height="100%" viewBox="0 0 1600 1200" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-miterlimit:1.5;">
     <g transform="matrix(19.3046,0,0,14.5447,-286.155,-480.476)">
         <rect x="14.823" y="33.034" width="82.882" height="82.504" style="fill:rgb(39,40,44);"/>
     </g>
-    <g transform="matrix(1,0,0,1,-13.1158,25.3649)">
-        <g transform="matrix(1.11725,0,0,1.3355,-76.5787,-18.3299)">
-            <path d="M939.533,84.586C939.533,68.056 923.491,54.635 903.731,54.635L688.918,54.635C669.158,54.635 653.116,68.056 653.116,84.586C653.116,101.117 669.158,114.538 688.918,114.538L903.731,114.538C923.491,114.538 939.533,101.117 939.533,84.586Z" style="fill:white;"/>
+    <g transform="matrix(1.66262,0,0,1.14654,-614.439,-88.6187)">
+        <g transform="matrix(0.601462,-0,-0,0.872193,369.561,77.2927)">
+            <path d="M270,585L300,600L270,615L270,585Z" style="fill:rgb(255,193,7);"/>
+            <path d="M178.4,600L276,600" style="fill:none;stroke:rgb(255,193,7);stroke-width:10px;"/>
         </g>
-        <g transform="matrix(1,0,0,1,12.5402,10.4048)">
-            <text x="689.806px" y="95.646px" style="font-family:'FiraCode-Bold', 'Fira Code', monospace;font-weight:700;font-size:30px;">StateReserve</text>
+    </g>
+    <path d="M285,814.48L300,821.98L285,829.48L285,814.48Z" style="fill:rgb(247,227,239);"/>
+    <path d="M108.182,1000L108.182,821.98L288,821.98" style="fill:none;stroke:rgb(247,227,239);stroke-width:5px;stroke-linecap:round;stroke-dasharray:5,0.5,5,0;"/>
+    <g transform="matrix(1.36729,0,0,0.942877,647.992,33.6998)">
+        <g transform="matrix(0.731375,-0,-0,1.06058,-473.925,-35.7414)">
+            <path d="M1370,585L1400,600L1370,615L1370,585Z" style="fill:rgb(255,193,7);"/>
+            <path d="M1300,600L1376,600" style="fill:none;stroke:rgb(255,193,7);stroke-width:10px;"/>
         </g>
     </g>
     <g transform="matrix(0.590055,0,0,2,0,-412.251)">
         <g transform="matrix(1.98902,0,0,0.144516,0,415.365)">
-            <path d="M170.412,614.722L88.483,282.046L0,282.046L0,974.011L81.929,974.011L170.412,614.722Z" style="fill:rgb(153,79,203);"/>
+            <path d="M170.412,628.029L85.206,282.046L0,282.046L0,974.011L85.206,974.011L170.412,628.029Z" style="fill:rgb(153,79,203);"/>
         </g>
         <g transform="matrix(1.69476,0,0,0.5,-987.804,237.373)">
             <text x="600.991px" y="546.638px" style="font-family:'FiraCode-Bold', 'Fira Code', monospace;font-weight:700;font-size:24px;fill:white;">dispatch</text>
@@ -78,6 +84,30 @@
             </g>
             <g transform="matrix(1,0,0,1,15.1924,-6.10002)">
                 <text x="695.318px" y="395.848px" style="font-family:'FiraCode-SemiBold', 'Fira Code', monospace;font-weight:600;font-size:24px;fill:white;">StateMachine</text>
+            </g>
+        </g>
+        <g transform="matrix(1.14654,0,0,1.14654,-80.5446,-88.6187)">
+            <g transform="matrix(0.872193,-0,-0,0.872193,70.2505,77.2927)">
+                <path d="M520.05,585L550.05,600L520.05,615L520.05,585Z" style="fill:rgb(255,193,7);"/>
+                <path d="M466.195,600L526.05,600" style="fill:none;stroke:rgb(255,193,7);stroke-width:10px;"/>
+            </g>
+        </g>
+        <g transform="matrix(1.05448,0,0,1.14654,-29.9136,133.565)">
+            <g transform="matrix(0.948336,-0,-0,0.872193,28.3681,-116.494)">
+                <path d="M535.05,814.684L550.05,822.184L535.05,829.684L535.05,814.684Z" style="fill:rgb(247,227,239);"/>
+                <path d="M472.928,822.184L538.05,822.184" style="fill:none;stroke:rgb(247,227,239);stroke-width:5px;"/>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1.14654,573.137,133.565)">
+            <g transform="matrix(1,-0,-0,0.872193,-573.137,-116.494)">
+                <path d="M1108.14,814.684L1123.14,822.184L1108.14,829.684L1108.14,814.684Z" style="fill:rgb(247,227,239);"/>
+                <path d="M1050,822.184L1111.14,822.184" style="fill:none;stroke:rgb(247,227,239);stroke-width:5px;"/>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1.14654,573.137,-88.6187)">
+            <g transform="matrix(1,-0,-0,0.872193,-573.137,77.2927)">
+                <path d="M1093.14,585L1123.14,600L1093.14,615L1093.14,585Z" style="fill:rgb(255,193,7);"/>
+                <path d="M1050,600L1099.14,600" style="fill:none;stroke:rgb(255,193,7);stroke-width:10px;"/>
             </g>
         </g>
         <g transform="matrix(1,0,0,1,0,143.536)">
@@ -153,4 +183,32 @@
             </g>
         </g>
     </g>
+    <path d="M265,1056.71L250,1049.21L265,1041.71L265,1056.71Z" style="fill:rgb(247,227,239);"/>
+    <path d="M1300,821.98L1354.97,821.98L1354.97,967.9L1281.54,1049.21L262,1049.21" style="fill:none;stroke:rgb(247,227,239);stroke-width:5px;"/>
+    <path d="M1299.83,161.25L1322.33,150L1299.83,138.75L1299.83,161.25Z" style="fill:rgb(157,44,81);"/>
+    <path d="M1304.33,150L348.146,150L52.826,445.311L52.826,500" style="fill:none;stroke:rgb(157,44,81);stroke-width:5px;"/>
+    <g transform="matrix(1,0,0,1,-13.1158,-15.7439)">
+        <g transform="matrix(1.11725,0,0,1.3355,-76.5787,-18.3299)">
+            <path d="M939.533,84.586C939.533,68.056 923.491,54.635 903.731,54.635L688.918,54.635C669.158,54.635 653.116,68.056 653.116,84.586C653.116,101.117 669.158,114.538 688.918,114.538L903.731,114.538C923.491,114.538 939.533,101.117 939.533,84.586Z" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,12.5402,10.4048)">
+            <text x="689.806px" y="95.646px" style="font-family:'FiraCode-Bold', 'Fira Code', monospace;font-weight:700;font-size:30px;">StateReserve</text>
+        </g>
+    </g>
+    <path d="M1489.91,977.5L1478.66,1000L1467.41,977.5L1489.91,977.5Z" style="fill:rgb(157,44,81);"/>
+    <path d="M373.792,633.823L374.528,700L1380.5,700L1478.66,784.454L1478.66,982" style="fill:none;stroke:rgb(157,44,81);stroke-width:5px;"/>
+    <path d="M550,700L1050,700" style="fill:none;stroke:rgb(102,28,43);stroke-width:5px;stroke-dasharray:5,5,5,0;"/>
+    <path d="M536.5,633.016L550,639.766L536.5,646.516L536.5,633.016Z" style="fill:rgb(247,227,239);"/>
+    <path d="M562.707,784.454L500.223,725L500.223,639.766L539.2,639.766" style="fill:none;stroke:rgb(247,227,239);stroke-width:3px;stroke-dasharray:3,0.3,3,0;"/>
+    <g transform="matrix(-1,0,0,1,1600.2,0)">
+        <g transform="matrix(-1,0,0,1,1600.2,-0)">
+            <path d="M1042.62,770.258L1037.49,784.454L1051.92,780.039L1042.62,770.258Z" style="fill:rgb(247,227,239);"/>
+            <path d="M1045.31,777.01C1062.08,761.054 1099.97,725 1099.97,725L1099.97,639.766L1050.2,639.766" style="fill:none;stroke:rgb(247,227,239);stroke-width:3px;stroke-dasharray:3,0.3,3,0;"/>
+        </g>
+    </g>
+    <path d="M1576.75,485L1569.25,500L1561.75,485L1576.75,485Z" style="fill:rgb(247,227,239);"/>
+    <path d="M108.182,100L108.182,67.27L492.427,67.27L492.427,174.086L1284.88,174.086L1569.25,421.138L1569.25,488" style="fill:none;stroke:rgb(247,227,239);stroke-width:5px;stroke-dasharray:5,5,5,0;"/>
+    <path d="M96.932,221.92L108.182,199.42L119.432,221.92L96.932,221.92Z" style="fill:rgb(247,227,239);"/>
+    <path d="M1534.98,500L1535.73,446.454L1269.8,214.04L250,214.04L174.36,290.55L108.182,290.55L108.182,217.42" style="fill:none;stroke:rgb(247,227,239);stroke-width:5px;"/>
+    <path d="M1569.25,500L1569.25,533.415L1534.98,533.415L1534.98,500" style="fill:none;stroke:rgb(133,59,135);stroke-width:3px;stroke-linejoin:bevel;stroke-dasharray:6,3,0,3;"/>
 </svg>
