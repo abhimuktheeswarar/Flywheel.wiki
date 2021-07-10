@@ -7,7 +7,7 @@ class StateReserve<S : State>(
     middlewares: List<Middleware<S>>?,
 ) {..}
 ```
-![StateReserve](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/StateReserve.svg)
+[![StateReserve](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/StateReserve.svg)](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/StateReserve.svg)
 
 Internally, the `StateReserve` contains a `StateMachine` which holds the current `State`. This `StateMachine` is based on the [actor model](https://en.wikipedia.org/wiki/Actor_model) which in turn is based on the concept of 
 
