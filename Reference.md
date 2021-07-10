@@ -6,8 +6,6 @@ If you are interested in knowing more about the concept of **Flywheel** in detai
 - [Structured concurrency](https://elizarov.medium.com/structured-concurrency-722d765aa952)
 - [Shared mutable state and concurrency](https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html#thread-confinement-fine-grained)
 - [Immutability we can afford](https://elizarov.medium.com/immutability-we-can-afford-10c0dcb8351d)
-
-### Similar libraries
 - [Flux](https://facebook.github.io/flux/docs/in-depth-overview)
 - [Elm](https://guide.elm-lang.org/architecture/)
 - [Redux](https://github.com/reactjs/redux)
