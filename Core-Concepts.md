@@ -1,3 +1,7 @@
+### Flywheel flowchart
+
+[![Flywheel_Flowchart](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/Flywheel_Flowchart.svg)](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/Flywheel_Flowchart.svg)
+
 ### State
 The state holds the data of our app. For example, the state of a counter app might look like this:
 
