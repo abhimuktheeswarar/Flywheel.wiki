@@ -7,4 +7,4 @@ The goal was to make the state management concept of Redux simple, understandabl
 
 ### Flowchart
 
-[![Flywheel_FlowChart](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/Flywheel_FlowChart.svg)](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/Flywheel_FlowChart.svg)
+[![Flywheel_Flowchart](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/Flywheel_Flowchart.svg)](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/Flywheel_Flowchart.svg)
