@@ -1,4 +1,4 @@
-If you are interested in knowing more about the concept of **Flywheel** in details, you can read/watch the following articles:
+If you are interested in knowing more about the concept of **Flywheel** in detail, you can read the following articles:
 ### Concepts
 - [State Machine](https://en.wikipedia.org/wiki/Finite-state_machine)
 - [Actor model](https://en.wikipedia.org/wiki/Actor_model)
