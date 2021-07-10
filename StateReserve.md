@@ -19,7 +19,7 @@ The `StateReserve` provides the `State` changes as a `Flow<State>`.
 
 It has four functions:
 - `dispatch(action: Action)` function, through which we send `Action`.
-- `getState()` function provides access to `State`.
+- `getState()` function provides access to `State` synchronously.
 - `awaitState()` suspend function provides the `State` after processing all the pending Actions through a `reducer`.
 - `terminate()` cancels the scope of the `StateReserve`.
 
