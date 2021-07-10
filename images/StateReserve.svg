@@ -52,7 +52,7 @@
                 <path d="M880.574,379.118C880.574,362.992 863.597,349.901 842.686,349.901L665.876,349.901C644.966,349.901 627.989,362.992 627.989,379.118C627.989,395.243 644.966,408.335 665.876,408.335L842.686,408.335C863.597,408.335 880.574,395.243 880.574,379.118Z" style="fill:rgb(5,4,5);"/>
             </g>
             <g transform="matrix(1,0,0,1,-2.7553,-16.3339)">
-                <text x="665.779px" y="395.848px" style="font-family:'FiraCode-Medium', 'Fira Code', monospace;font-weight:500;font-size:24px;fill:white;">middlewares</text>
+                <text x="665.779px" y="395.848px" style="font-family:'FiraCode-SemiBold', 'Fira Code', monospace;font-weight:600;font-size:24px;fill:white;">middlewares</text>
             </g>
         </g>
     </g>
@@ -61,7 +61,7 @@
             <path d="M214.445,657.961L187.252,615.922L33.157,615.922L33.157,700L187.252,700L214.445,657.961Z" style="fill:rgb(153,79,203);"/>
         </g>
         <g transform="matrix(0.906441,0,0,1,-523.052,196.505)">
-            <text x="616.109px" y="532.96px" style="font-family:'FiraCode-Bold', 'Fira Code', monospace;font-weight:700;font-size:24px;fill:white;">dispatcher</text>
+            <text x="616.109px" y="532.948px" style="font-family:'FiraCode-SemiBold', 'Fira Code', monospace;font-weight:600;font-size:24px;fill:white;">dispatcher</text>
         </g>
     </g>
     <g transform="matrix(1,0,0,0.906066,560,-36.9016)">
