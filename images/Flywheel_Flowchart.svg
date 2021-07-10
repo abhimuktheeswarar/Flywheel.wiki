@@ -145,6 +145,8 @@
     <path d="M1181.6,1219.55L1160,1230.35L1181.6,1241.14L1181.6,1219.55Z" style="fill:rgb(96,125,139);"/>
     <path d="M816.372,2295.46L805.572,2317.06L794.772,2295.46L816.372,2295.46Z" style="fill:rgb(96,125,139);"/>
     <path d="M1177.28,1230.35L1279.06,1230.35L1279.06,2001.75L1219.07,2001.75L1219.07,2257.93L805.572,2257.93L805.572,2299.78" style="fill:none;stroke:rgb(96,125,139);stroke-width:6px;stroke-dasharray:6,6;"/>
+    <path d="M1206.6,772.127L1185,761.327L1206.6,750.527L1206.6,772.127Z" style="fill:rgb(96,125,139);"/>
+    <path d="M1279.06,1230.35L1279.06,761.327L1202.28,761.327" style="fill:none;stroke:rgb(96,125,139);stroke-width:6px;stroke-dasharray:6,6;"/>
     <path d="M1123.76,2295.46L1112.96,2317.06L1102.16,2295.46L1123.76,2295.46Z" style="fill:rgb(96,125,139);"/>
     <path d="M1112.96,2257.93L1112.96,2299.78" style="fill:none;stroke:rgb(96,125,139);stroke-width:6px;stroke-dasharray:6,6;"/>
     <g transform="matrix(1,0,0,1,0,55.1512)">
