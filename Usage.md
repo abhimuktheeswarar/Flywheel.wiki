@@ -31,7 +31,7 @@ Please check the provided sample counter app for a better understanding.
 ## JVM
 Almost similar to `Android`. You can use **Flywheel** with any architecture that fits your application.
 ## Apple 
-Usually Kotlin Multiplatform approach is used in combination with a Kotlin Multiplatform project where **Flywheel** will be added a common module's dependency. Flywheel can be used as a standalone framework with Apple platforms using `cocoapods`.
+Usually Kotlin Multiplatform approach is used in combination with a Kotlin Multiplatform project where **Flywheel** will be added as a common module's dependency. Still, **Flywheel** can be used as a standalone framework with Apple platforms using `cocoapods`.
 
 ### CocoaPods (iOS 11+, watchOS 4+, tvOS 11+, OS X 10.13+ )
 You can use CocoaPods to install **Flywheel** by adding it to your `Podfile`:
