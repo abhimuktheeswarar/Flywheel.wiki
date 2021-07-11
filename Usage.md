@@ -187,7 +187,7 @@ class CounterSideEffect: BaseSideEffectCold {
 Please look at the `CoroutineHelper` file provided in the sample iOS app module, which provides wrappers for collecting a `Flow<S>` in Swift.
 
 ## JavaScript
-Though, we don't want to compete with `Redux`. **Flywheel** will be provided as a standalone `npm package` soon.
+Though, we don't want to compete with `Redux`. **Flywheel** will be provided as a standalone `npm package` soon. As of now, Add **Flywheel** as a dependency to your common/shared module in your Kotlin Multiplatform project.
 ## Other platforms
 Add **Flywheel** as a dependency to your common/shared module in your Kotlin Multiplatform project.
 
