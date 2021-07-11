@@ -5,7 +5,7 @@ kotlin {
   sourceSets {
       val commonMain by getting {
           dependencies {
-              implementation("com.msabhi:flywheel:1.0.1-RC")
+              implementation("com.msabhi:flywheel:1.0.2-RC")
           }
       }
   }
@@ -18,7 +18,7 @@ In app's `build.gradle.kts`
 ```Kotlin
 dependencies {
 
-    implementation("com.msabhi:flywheel:1.0.1-RC")
+    implementation("com.msabhi:flywheel:1.0.2-RC")
 }
 ```
 
@@ -41,7 +41,7 @@ use_frameworks!
 
 target 'MyApp' do
 
-    pod 'Flywheel', '~> 1.0.1-RC'
+    pod 'Flywheel', '~> 1.0.2-RC'
 
 end
 ```
