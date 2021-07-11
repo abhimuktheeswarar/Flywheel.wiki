@@ -5,7 +5,7 @@ kotlin {
   sourceSets {
       val commonMain by getting {
           dependencies {
-              implementation("com.msabhi:flywheel:1.0.0-RC")
+              implementation("com.msabhi:flywheel:1.0.1-RC")
           }
       }
   }
@@ -18,7 +18,7 @@ In app's `build.gradle.kts`
 ```Kotlin
 dependencies {
 
-    implementation("com.msabhi:flywheel:1.0.0-RC")
+    implementation("com.msabhi:flywheel:1.0.1-RC")
 }
 ```
 
@@ -31,8 +31,161 @@ Please check the provided sample counter app for a better understanding.
 ## JVM
 Almost similar to `Android`. You can use **Flywheel** with any architecture that fits your application.
 ## Apple 
-Usually Kotlin Multiplatform approach is used in combination with a Kotlin Multiplatform project where **Flywheel** will be added a common module's dependency. Flywheel can be used as a standalone framework with Apple platforms using `cocoapods` or `Swift Package Manager`.
-Due to some issues with cocoapods gradle plugin, currently, we have not provided those. It will be provided soon.
+Usually Kotlin Multiplatform approach is used in combination with a Kotlin Multiplatform project where **Flywheel** will be added a common module's dependency. Flywheel can be used as a standalone framework with Apple platforms using `cocoapods`.
+
+### CocoaPods (iOS 11+, watchOS 4+, tvOS 11+, OS X 10.13+ )
+You can use CocoaPods to install **Flywheel** by adding it to your `Podfile`:
+```
+platform :ios, '11.0'
+use_frameworks!
+
+target 'MyApp' do
+
+    pod 'Flywheel', '~> v1.0.1-RC'
+
+end
+```
+
+To help creating `StateReserve` easier from Swift, we have provided a helper class `StateReserveHolder`
+
+```Kotlin
+open class StateReserveHolder<S : State>(
+    initialState: S,
+    reduce: Reduce<S>,
+    config: StateReserveConfig?,
+)
+```
+This is just an optional wrapper, feel free to use the `StateReserve` directly.
+### A simple counter app
+
+```Swift
+import SwiftUI
+import flywheel
+
+struct ContentView: View {
+    
+    @ObservedObject var viewModel = CounterViewModel()
+    
+    var body: some View {
+        VStack(alignment: .center)    {
+            HStack( content: {
+                Spacer()
+                Button("DECREMENT")  {viewModel.decrement()}
+                Spacer()
+                Text("\(viewModel.state.count)")
+                Spacer()
+                Button("INCREMENT")  {viewModel.increment()}
+                Spacer()
+            })
+        }
+    }
+}
+
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+
+class CounterState : Equatable,Hashable  {
+    
+    var count :  Int
+    
+    init() {
+        count = 0
+    }
+    
+    static func == (lhs: CounterState, rhs: CounterState) -> Bool {
+        debugPrint("equality check")
+        return lhs.count == rhs.count
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(count)
+    }
+}
+
+class CounterIncrementAction : Action {}
+class CounterDecrementAction : Action {}
+class CounterResetAction : Action {}
+
+
+class CounterViewModel : ObservableObject {
+    
+    private lazy var stateReserveHolder = StateReserveHolder(initialState:  CounterState(), reduce: reduce.self, config: nil)
+    
+    @Published var  state : CounterState = CounterState()
+    
+    
+    init() {
+        
+        stateReserveHolder.states.collect(collector: Collector<CounterState> { counterState in
+            self.state = counterState
+            
+        }) { (unit, error) in
+            // code which is executed if the Flow object completed
+        }
+        
+        stateReserveHolder.coldActions.collect(collector: Collector<Action> { action in
+            debugPrint("action = \(action) | state = \(self.state.count)")
+            if(self.state.count ==  -10) {
+                self.dispatch(action: CounterResetAction())
+            }
+            
+        }) { (unit, error) in
+            
+        }
+        
+        CounterSideEffect.init(stateReserve: stateReserveHolder.stateReserve as! StateReserve<AnyObject>, dispatchers: DispatcherProviderImpl.init())
+    }
+    
+    func reduce(action:Action,currentState :CounterState)  -> CounterState {
+        let newState = currentState
+        
+        switch action {
+        case _ as CounterIncrementAction:
+            newState.count += 1
+        case _ as CounterDecrementAction:
+            newState.count -= 1
+        case _ as CounterResetAction:
+            newState.count = 0
+        default:
+            break
+        }
+        
+        return newState
+    }
+    
+    private func dispatch(action : Action)  {
+        stateReserveHolder.dispatch(action: action)
+    }
+    
+    func increment()  {
+        dispatch(action: CounterIncrementAction())
+    }
+    
+    func decrement()  {
+        dispatch(action: CounterDecrementAction())
+    }
+}
+
+
+
+class CounterSideEffect: BaseSideEffectCold {
+    
+    override func handle(action: Action) {
+        let counterState = state() as! CounterState
+        debugPrint("count = \(counterState.count)")
+        if(counterState.count ==  10) {
+            self.dispatch(action: CounterResetAction())
+        }
+    }
+}
+
+```
+
+Please look at the `CoroutineHelper` file provided in the sample iOS app module, which provides wrappers for collecting a `Flow<S>` in Swift.
+
 ## JavaScript
 Though, we don't want to compete with `Redux`. **Flywheel** will be provided as a standalone `npm package` soon.
 ## Other platforms
