@@ -74,6 +74,11 @@ Anything, other than the above-mentioned use cases, you will be better off with 
 
 `Middleware` is not bound to `Dispatchers.Default` coroutine context. So, if a `Action` is dispatched from UI layer, the `Middleware` runs on `Dispatchers.Main` coroutine context or if the `Action` is dispatched from a `SideEffect`, the `Middleware` runs on `Dispatchers.Default`. Basically, it runs in the context of caller.
 
+### Rules of Middleware
+- A middleware should always call `next()` unless the `middleware` wants to swallow the `Action`. For example, an unauthorized `Action`.
+- A middleware should call `next()` only once.
+- A middleware can use `dispatch()` to send an `Action` to reducer. Calling `dispatch()` is optional.
+
   
 
 
