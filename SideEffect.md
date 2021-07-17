@@ -72,4 +72,4 @@ The other difference between the two is that:
 ### What if you want to do wait till all the Actions are passed through a reducer to get the updated State?
 For this, you can use the `awaitState()` suspend function. This will provide you with the `State` which is guaranteed to be updated by all the previous actions passed through a reducer. This is useful when your task relies on a particular `State`. For example: If you want to compare the current `State` vs the `State` after the action has passed through a reducer, you can listen to `hotActions` using `BaseSideEffectHot` and get the current state using `state()` and use the `awaitState()` suspend function to get the updated state to do the comparison.
 
-
+By default, `SideEffect` listen for `Action` and do something. But, if you want your `SideEffect` to do something based on `State` changes, you can collect the `Flow<State>` instead of `Flow<Action>`.
