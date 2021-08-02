@@ -20,7 +20,7 @@ abstract class SideEffect<S : State>(
 }
 ```
 `SideEffect` is the place where all impure stuff goes. i.e `SideEffect` are the place to make API calls, DB changes, navigation, logging, etc...
- You can think of a `SideEffect` as a use case in a clean architecture.
+ You can think of a side-effect as a use case in a clean architecture.
 Example:
 ```Kotlin
 class GetMoviesSideEffect(
@@ -55,12 +55,12 @@ The `SideEffect` provides three `Flow` types: `actions`, `actionStates`, `transi
 ### Accessing state
 The `SideEffect` provides two functions for accessing state: `state()` and `suspend awaitState()`.  
 The difference between the two is that:
--  `state()`: It is not guaranteed to provide the current `State`. It can happen when you are trying to access `State` using `state()` function when there is a bunch of `Action` in the queue to be processed by the reducer.  
+-  `state()`: It is not guaranteed to provide the current `State` because when you are trying to access `State` using `state()` function when there is a bunch of `Action` in the queue to be processed by the reducer, the `state()` function will provide a `State` that may not be the current or most recent state.
 - `suspend awaitState()`: When you use `awaitState()` to get current `State`. It will suspend until all pending `Action` is processed by the reducer and guaranteed to provide the current `State`. This is useful when your task relies on a particular `State`.
 
-The `state()` function is provided to access `State` synchronously usually by view component or in places where we can't wait to access the `State`. So use `state()` with caution in `SideEffect`.  
+Try to stick with `awaitState()` for accessing `State`. The `state()` function is provided to access `State` synchronously usually by view component or in places where we can't wait to access the `State`. So use `state()` with caution in `SideEffect`.  
 If you need both previous `State`, current `State` along with `Action`. You can collect `transitions: Flow<Any>` flow using one of the provided extension functions. Please note: You need to enable `enhancedStateMachine` config to use `transitions: Flow<Any>`.
 ```Kotlin
-transitions.validTransitionWithAction<Action, State, State>()
+transitions.validTransitionWithAction<Action, PreviousState, CurrentState>()
 ```
 
