@@ -21,6 +21,7 @@ abstract class SideEffect<S : State>(
 ```
 `SideEffect` is the place where all impure stuff goes. i.e `SideEffect` are the place to make API calls, DB changes, navigation, logging, etc...
  You can think of a `SideEffect` as a use case in a clean architecture.
+Example:
 ```Kotlin
 class GetMoviesSideEffect(
     private val moviesRepository: MoviesRepository,
