@@ -51,8 +51,11 @@ Please note: `assertStateValues` and `checkMutableState` doesn't any check in no
 
 Unlike `Redux`, where the entire app has one store, the `StateReserve` can be scoped to the entire application, to a screen, to a particular feature or even we can define one app-level `StateReserve` and a `StateReserve` for each screen.
 In `Android` and `Apple` platforms, we recommended having a `StateReserve` for each screen. Optionally, you can also have an app-level `StateReserve` for uses cases like managing a user's authentication state, configurations, etc. There is no restriction on how to scope the `StateReserve`. Make sure to call `terminate()` when the `StateReserve` is not required anymore.
-### StateReserve as a proper [StateMachine](https://xstate.js.org/docs)
-Flywheel helps you to build a proper state machine with some additional effort. One of the important rules of a state machine is that it should not allow invalid state transition. To explain this let's see an example:
+
+### StateReserve as a proper StateMachine
+Flywheel helps you to build a proper state machine to an extent. To use Flywheel's `StateReserve` as a state machine, set `enhancedStateMachine = true` in the `StateReserveConfig`.
+#### State reducer
+One of the important rules of a state machine is that it should not allow invalid state transition. To explain this let's see an example:
 ```Kotlin
 val reducer =
     reducerForAction<MaterialAction, MaterialState> { action, state ->
@@ -88,7 +91,35 @@ val reducer =
         }
     }
 ```
-In the updated `reducer`, we first check the current `State` and then the `Action`. if no match is found we simply throw an error. So if you send an action `MaterialAction.OnVaporized` it will transition only when the current `State` is liquid.
+In the updated `reducer`, we first check the current `State` and then the `Action`. if no match is found we simply throw an error. So if you send an action `MaterialAction.OnVaporized` it will transition only when the current `State` is liquid. This way, we can enforce invalid state transition which satisfies one of the state machine behaviour. `reduceError()` function is provided for this use-case to report invalid transition.
+#### State transitions
+Flywheel supports listening for state transitions by collecting the `transitions: Flow<Any>` in `StateReserve` along with the provided extension functions.  
+- `specificStates<S>()` - For collecting only specific parts of a `State`. This is useful when you need to collect a subset of the `State` for a view component. 
+```Kotlin
+data class(val items: List<Any>, val selectedItems: List<Any>)
+
+states.specificStates { it.selectedItems }.collect{..}
+```
+- `validTransitions<From, To>()` - For collecting only when valid transitions happen. Example: 
+```Kotlin
+transitions.validTransitions<MaterialState.Solid, MaterialState.Liquid>()
+```
+- `inValidTransition<State>()` - For collecting when a invalid transition was attempted for a `Action`.
+```Kotlin
+transitions.inValidTransition<MaterialState>().collect{..}
+```
+- `onEnter<State>()` - For collecting when a specific`State` instance is entered.
+```Kotlin
+transitions.onEnter<MaterialState.Liquid>().collect{..}
+```
+- `onExit<State>()` - For collecting when a specific`State` instance is exited.
+```Kotlin
+transitions.onExit<MaterialState.Liquid>().collect{..}
+```
+
+- `specificActions<Action>()` - For collecting `Action` of specific instance types. For example, you might want to only collect `Action` of type `NavigateAction` to deal with navigation-related stuff. 
+
+Please note Flywheel's `StateReserve` does not adhere to the W3C SCXML [specification](https://www.w3.org/TR/scxml/).
 
 
 
