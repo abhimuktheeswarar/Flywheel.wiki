@@ -36,18 +36,22 @@ val reducer = reducerForAction<CounterAction, CounterState> { action, state ->
 To tie all this together, we have `StateReserve`. A StateReserve holds the state and the reducer function. It receives the actions and updates the state using the reducer.
 
 ```Kotlin
-val stateReserve = StateReserve(initialState = CounterState(), reduce = reducer, middlewares = emptyList())
+val stateReserve = StateReserve(initialState = InitialState.set(CounterState()), reduce = reducer, middlewares = emptyList())
 ```
 ### SideEffect
-**To handle async tasks**, we have SideEffects. `SideEffect` listens to actions from StateReserve. Through `SideEffect`, we can listen for particular actions and do something like fetching data from the network and in turn, can dispatch another action to the StateReserve to update the state.
+**To handle async tasks**, we have SideEffects. From `SideEffect` we can listen to actions, state changes from `StateReserve`. Through `SideEffect`, For example, we can listen for a particular `Action` and do something like fetching data from the network and in turn, can dispatch another `Action` to the `StateReserve` to update the state.
 
 ```Kotlin
-class GetItemsSideEffect(private val repository: Repository, stateReserve: StateReserve<*>) : BaseSideEffect(stateReserve) {
+class GetItemsSideEffect(private val repository: Repository, stateReserve: StateReserve<ItemsState>) : SideEffect(stateReserve) {
 
-    override fun handle(action: Action) {
-        when (action) {
+    init {
+        stateReserve.actionStates.onEach(::handle).launchIn(scope)
+    }
+
+    private fun handle(actionState: ActionState<Action, ItemsState>) {
+        when (actionState.action) {
             is GetItemsAction -> {
-                if (state<ItemsState>().items.isEmpty()) {
+                if (actionState.state.items.isEmpty()) {
                     getItemsFromNetwork()
                 }
             }
