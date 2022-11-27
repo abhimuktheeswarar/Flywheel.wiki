@@ -5,7 +5,7 @@ kotlin {
   sourceSets {
       val commonMain by getting {
           dependencies {
-              implementation("com.msabhi:flywheel:1.1.4-RC")
+              implementation("com.msabhi:flywheel:1.1.5-RC")
           }
       }
   }
@@ -18,7 +18,7 @@ In app's `build.gradle.kts`
 ```Kotlin
 dependencies {
 
-    implementation("com.msabhi:flywheel-android:1.1.4-RC")
+    implementation("com.msabhi:flywheel-android:1.1.5-RC")
 }
 ```
 
@@ -31,19 +31,8 @@ Please check the provided sample counter app for a better understanding.
 ## JVM
 Almost similar to `Android`. You can use **Flywheel** with any architecture that fits your application.
 ## Apple 
-Usually, the Kotlin Multiplatform approach is used in combination with a Kotlin Multiplatform project where **Flywheel** will be added as a common module's dependency. Still, **Flywheel** can be used as a standalone framework with Apple platforms using `cocoapods` or `Swift Package Manager`.
+Usually, the Kotlin Multiplatform approach is used in combination with a Kotlin Multiplatform project where **Flywheel** will be added as a common module's dependency. Still, **Flywheel** can be used as a standalone framework with Apple platforms using `Swift Package Manager`.
 
-#### CocoaPods (iOS 11+, watchOS 4+, tvOS 11+, OS X 10.13+ )
-You can use CocoaPods to install `Flywheel` by adding it to your `Podfile`:
-```
-use_frameworks!
-
-target 'MyApp' do
-
-    pod 'Flywheel', '~> 1.1.4-RC'
-
-end
-```
 #### Swift Package Manager
 You can use the [Swift Package Manager](https://swift.org/package-manager) to install `Flywheel` by adding the proper description to your `Package.swift` file:
 
@@ -54,7 +43,7 @@ import PackageDescription
 let package = Package(
     name: "YOUR_PROJECT_NAME",
     dependencies: [
-        .package(url: "https://github.com/abhimuktheeswarar/Flywheel.git", from: "1.1.4-RC"),
+        .package(url: "https://github.com/abhimuktheeswarar/Flywheel.git", from: "1.1.5-RC"),
     ]
 )
 ```
