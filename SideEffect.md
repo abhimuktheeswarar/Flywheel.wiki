@@ -14,6 +14,10 @@ abstract class SideEffect<S : State>(
         stateReserve.dispatch(action)
     }
 
+    fun setState(name: String? = null, reducer: S.() -> S) {
+        stateReserve.setState(name, reducer)
+    }
+
     fun state(): S = stateReserve.state()
 
     suspend fun awaitState(): S = stateReserve.awaitState()
@@ -58,7 +62,20 @@ The difference between the two is that:
 -  `state()`: It is not guaranteed to provide the current `State` because when you are trying to access `State` using `state()` function when there is a bunch of `Action` in the queue to be processed by the reducer, the `state()` function will provide a `State` that may not be the current or most recent state.
 - `suspend awaitState()`: When you use `awaitState()` to get current `State`. It will suspend until all pending `Action` is processed by the reducer and guaranteed to provide the current `State`. This is useful when your task relies on a particular `State`.
 
-Try to stick with `awaitState()` for accessing `State`. The `state()` function is provided to access `State` synchronously usually by view component or in places where we can't wait to access the `State`. So use `state()` with caution in `SideEffect`.  
+Try to stick with `awaitState()` for accessing `State`. The `state()` function is provided to access `State` synchronously usually by view component or in places where we can't wait to access the `State`. So use `state()` with caution in `SideEffect`.
+
+**Important:** `awaitState()` guarantees a *fresh read*, but it does **not** protect against concurrent writers. If two `SideEffect`s each read the `State` (via `state()`, `awaitState()`, or an `actionStates` snapshot), compute a new collection from it, and dispatch the full collection to replace the one in the `State`, the last dispatch silently overwrites the first one's changes — the lost-update problem. For read-modify-write updates, use `setState { }` instead (see below).
+
+### Updating state safely
+For read-modify-write updates — especially collections — use `setState { }`. It dispatches the *transform* instead of a snapshot-derived value; the state machine applies the transform against the **current** `State`, one at a time, in FIFO order with regular actions. Concurrent updates compose instead of overwriting each other.
+```Kotlin
+// Heavy computation stays in the SideEffect, off the state machine
+val updatedById = process(response)
+// Only the cheap merge runs on the state machine, against the CURRENT state
+setState("mergeMovies") { copy(movies = movies.map { updatedById[it.id] ?: it }) }
+```
+Keep the transform **fast and pure**: no I/O, no heavy iteration, no side effects — precompute everything before calling `setState`. A throwing transform leaves the `State` unchanged, same as a throwing reducer. The optional `name` parameter identifies the update in action logs. See [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections) for the full picture.
+
 If you need both previous `State`, current `State` along with `Action`. You can collect `transitions: Flow<Any>` flow using one of the provided extension functions. Please note: You need to enable `enhancedStateMachine` config to use `transitions: Flow<Any>`.
 ```Kotlin
 transitions.validTransitionWithAction<Action, PreviousState, CurrentState>()
