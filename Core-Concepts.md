@@ -105,7 +105,7 @@ class CounterScreen : AppCompatActivity() {
 ### Accessing State
 If you just want to retrieve the value of state once, you can use `stateReserve.state()` function. If you want to retrieve the state once, guaranteeing that all the existing or previous actions in the queue are processed by the reducer, you can use the `stateReserve.awaitState()` suspend function.
 
-To *update* the state based on its current value (read-modify-write), don't compute the new value from a retrieved snapshot and dispatch it — concurrent `SideEffect`s doing the same can overwrite each other's changes. Use `stateReserve.setState { }` instead: the transform is applied against the current state on the state machine. See [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections).
+To *update* the state based on its current value (read-modify-write), don't compute the new value from a retrieved snapshot and dispatch it — concurrent `SideEffect`s doing the same can overwrite each other's changes. Dispatch a `ReduceAction` instead: an action carrying the delta and its own `reduce(state)` merge, applied against the current state on the state machine. See [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections).
 
 ### Threading
 Since Flywheel is based on coroutines, we don't have to directly interact with threads. By default, StateReserve's reducer and the associated SideEffects runs on `Dispatchers.Default` coroutine context (i.e: everything runs in the background thread(coroutine). So no need to worry about blocking the main thread.

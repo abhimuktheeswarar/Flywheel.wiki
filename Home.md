@@ -10,4 +10,4 @@ The goal was to make the state management concept of Redux simple, understandabl
 [![Flywheel_Flowchart](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/Flywheel_Flowchart.svg)](https://raw.githubusercontent.com/wiki/abhimuktheeswarar/Flywheel/images/Flywheel_Flowchart.svg)
 
 ### Working with concurrent updates
-Updating the same part of the `State` (typically collections) from multiple concurrent `SideEffect`s needs care — read [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections) to avoid lost updates and to learn when to use `setState { }` vs delta actions.
+Updating the same part of the `State` (typically collections) from multiple concurrent `SideEffect`s needs care — read [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections) to avoid lost updates and to learn how `ReduceAction` delta actions keep concurrent updates safe.

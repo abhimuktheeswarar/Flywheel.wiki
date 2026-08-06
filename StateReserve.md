@@ -17,9 +17,8 @@ The `StateReserve` uses `Channel` to communicate with the `StateMachine`.  By do
 
 The `StateReserve` provides the `State` changes as a `Flow<State>`.
 
-It has six functions:
-- `dispatch(action: Action)` function, through which we send `Action`.
-- `setState(name) { }` dispatches a state transform (`SetStateAction`) that the state machine applies against the **current** `State`, in FIFO order with regular actions. Use it for read-modify-write updates from concurrent code — see [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections).
+It has five functions:
+- `dispatch(action: Action)` function, through which we send `Action`. An `Action` implementing `ReduceAction` carries its own `reduce(state)` and is applied against the **current** `State` instead of passing through the reducer — use it for read-modify-write updates from concurrent code, see [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections).
 - `state()` function provides access to `State` synchronously.
 - `awaitState()` suspend function provides the `State` after processing all the pending Actions through a `reducer`.
 - `restoreState(state: S)` To restore the initial state, after recovering from a failure or process death. The initial state can be restored only once.

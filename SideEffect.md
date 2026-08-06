@@ -14,10 +14,6 @@ abstract class SideEffect<S : State>(
         stateReserve.dispatch(action)
     }
 
-    fun setState(name: String? = null, reducer: S.() -> S) {
-        stateReserve.setState(name, reducer)
-    }
-
     fun state(): S = stateReserve.state()
 
     suspend fun awaitState(): S = stateReserve.awaitState()
@@ -64,17 +60,22 @@ The difference between the two is that:
 
 Try to stick with `awaitState()` for accessing `State`. The `state()` function is provided to access `State` synchronously usually by view component or in places where we can't wait to access the `State`. So use `state()` with caution in `SideEffect`.
 
-**Important:** `awaitState()` guarantees a *fresh read*, but it does **not** protect against concurrent writers. If two `SideEffect`s each read the `State` (via `state()`, `awaitState()`, or an `actionStates` snapshot), compute a new collection from it, and dispatch the full collection to replace the one in the `State`, the last dispatch silently overwrites the first one's changes — the lost-update problem. For read-modify-write updates, use `setState { }` instead (see below).
+**Important:** `awaitState()` guarantees a *fresh read*, but it does **not** protect against concurrent writers. If two `SideEffect`s each read the `State` (via `state()`, `awaitState()`, or an `actionStates` snapshot), compute a new collection from it, and dispatch the full collection to replace the one in the `State`, the last dispatch silently overwrites the first one's changes — the lost-update problem. For read-modify-write updates, dispatch a `ReduceAction` instead (see below).
 
 ### Updating state safely
-For read-modify-write updates — especially collections — use `setState { }`. It dispatches the *transform* instead of a snapshot-derived value; the state machine applies the transform against the **current** `State`, one at a time, in FIFO order with regular actions. Concurrent updates compose instead of overwriting each other.
+For read-modify-write updates — especially collections — dispatch a `ReduceAction`: a normal, typed action that carries only the **delta** in its properties and its own `reduce(state)` merge. The state machine applies `reduce` against the **current** `State`, one at a time, in FIFO order with regular actions. Concurrent updates compose instead of overwriting each other — and because it is a regular `Action`, it stays part of the flow: `Middleware` sees it, it appears in `actions`/`actionStates`, and other `SideEffect`s can react to it.
 ```Kotlin
-// Heavy computation stays in the SideEffect, off the state machine
+data class MergeMoviesAction(val updatedById: Map<Id, Movie>) : ReduceAction<MovieScreenState> {
+    override fun reduce(state: MovieScreenState) =
+        state.copy(movies = state.movies.map { updatedById[it.id] ?: it })
+}
+
+// In the SideEffect: heavy computation stays here, off the state machine
 val updatedById = process(response)
-// Only the cheap merge runs on the state machine, against the CURRENT state
-setState("mergeMovies") { copy(movies = movies.map { updatedById[it.id] ?: it }) }
+// Dispatch the operation like any other action; reduce() merges into the CURRENT state
+dispatch(MergeMoviesAction(updatedById))
 ```
-Keep the transform **fast and pure**: no I/O, no heavy iteration, no side effects — precompute everything before calling `setState`. A throwing transform leaves the `State` unchanged, same as a throwing reducer. The optional `name` parameter identifies the update in action logs. See [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections) for the full picture.
+Keep `reduce()` **fast and pure**: no I/O, no heavy iteration, no side effects — put only precomputed data in the action. A throwing `reduce()` leaves the `State` unchanged, same as a throwing reducer. See [Concurrency and Collections](https://github.com/abhimuktheeswarar/Flywheel/wiki/Concurrency-and-Collections) for the full picture.
 
 If you need both previous `State`, current `State` along with `Action`. You can collect `transitions: Flow<Any>` flow using one of the provided extension functions. Please note: You need to enable `enhancedStateMachine` config to use `transitions: Flow<Any>`.
 ```Kotlin
