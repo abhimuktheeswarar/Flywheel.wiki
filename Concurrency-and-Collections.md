@@ -74,12 +74,12 @@ dispatch(MergeItemsAction(updatedById))
 Equivalent safety with the merge living in your root reducer instead of the action — useful when one reducer handles a family of deltas:
 
 ```Kotlin
-sealed interface CollectionAction : Action {
-    data class PutItems(val entries: Map<String, Int>) : CollectionAction   // delta
-    data class RemoveItems(val keys: Set<String>) : CollectionAction        // delta
+sealed interface ItemsAction : Action {
+    data class PutItems(val entries: Map<String, Int>) : ItemsAction   // delta
+    data class RemoveItems(val keys: Set<String>) : ItemsAction        // delta
 }
 
-val reduce = reducerForAction<CollectionAction, CollectionState> { action, state ->
+val reduce = reducerForAction<ItemsAction, ItemsState> { action, state ->
     when (action) {
         is PutItems -> state.copy(items = state.items + action.entries)
         is RemoveItems -> state.copy(items = state.items - action.keys)
